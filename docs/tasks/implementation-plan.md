@@ -568,6 +568,48 @@ Pasos de validacion: revision manual de la galeria y del bloque Android, ejecuta
 
 Estado: completada.
 
+### Tarea 4.29: Actualizar CV 2026 y foto de perfil
+
+Objetivo: reemplazar el CV anterior por la version 2026 y actualizar la foto de perfil del hero.
+
+Archivos afectados: `public/cv/nahuel-vargas-cv.pdf`, `public/images/profile/FotoCarnetNahuel.jpg`, `src/App.jsx`, `src/App.css`, `docs/specifications/portfolio-spec.md`, `docs/project-status.md`.
+
+Criterios de aceptacion: la ruta canonica `/cv/nahuel-vargas-cv.pdf` contiene el PDF 2026, se elimina el archivo duplicado anterior, la foto nueva se muestra recortada desde arriba para no cortar el rostro y la imagen vieja ya no se referencia.
+
+Dependencias: PDF 2026 y foto carnet aportados por Nahuel.
+
+Pasos de validacion: confirmar que el build contiene `dist/cv/nahuel-vargas-cv.pdf` y la foto nueva, ejecutar `npm run format`, `npm run lint` y `npm run build`.
+
+Estado: completada.
+
+### Tarea 4.30: Adaptar fondo del hero al alto del texto en mobile
+
+Objetivo: evitar que el panel decorativo del hero quede cortado cuando el bloque de texto crece en mobile y tablet.
+
+Archivos afectados: `docs/specifications/design-spec.md`, `src/App.css`, `docs/project-status.md`.
+
+Criterios de aceptacion: en anchos menores a desktop se ocultan los paneles absolutos con altura fija y el fondo se dibuja sobre `.hero-content`, por lo que acompania siempre el alto real del texto, conserva el padding y no genera scroll horizontal.
+
+Dependencias: captura mobile aportada por Nahuel.
+
+Pasos de validacion: revisar el hero en mobile y tablet, ejecutar `npm run format`, `npm run lint` y `npm run build`.
+
+Estado: completada.
+
+### Tarea 4.31: Adaptar fondo del hero al texto en todos los anchos
+
+Objetivo: corregir el panel decorativo del hero en desktop, donde seguia cortandose porque los paneles absolutos conservaban altura fija.
+
+Archivos afectados: `docs/specifications/design-spec.md`, `src/App.css`, `docs/project-status.md`.
+
+Criterios de aceptacion: el panel se dibuja sobre `.hero-content` en todos los anchos, cubre el texto y los botones completos, conserva el efecto de codigo como decoracion, no genera scroll horizontal y mantiene el diseno responsive.
+
+Dependencias: captura desktop aportada por Nahuel.
+
+Pasos de validacion: revisar el hero en desktop, tablet y mobile, ejecutar `npm run format`, `npm run lint` y `npm run build`.
+
+Estado: completada.
+
 ## Fase 5: Proyectos
 
 ### Tarea 5.1: Crear modelo de datos de proyectos
@@ -625,6 +667,20 @@ Dependencias: tarea 5.2.
 Pasos de validacion: validacion manual de detalle, proyecto inexistente y build.
 
 Estado: pendiente.
+
+### Tarea 5.4: Agregar proyectos 2026 y accion Activar API
+
+Objetivo: sumar Multitenant Vargas y Tu Tienda Cerca al listado de proyectos y permitir activar la API del proyecto Ionic desde su card.
+
+Archivos afectados: `docs/specifications/portfolio-spec.md`, `src/data/projects.js`, `src/App.jsx`, `src/App.css`, `docs/project-status.md`.
+
+Criterios de aceptacion: las dos cards nuevas muestran miniatura, descripcion, tecnologias y enlace publicado; solo la card de Multitenant Vargas muestra `Activar API` porque depende de una API externa con cold start; no se muestran enlaces de repositorio en las cards; el aviso explica que la API puede tardar en iniciar.
+
+Dependencias: URLs, miniaturas y repositorios publicos aportados por Nahuel.
+
+Pasos de validacion: revisar ambas cards en modo claro/oscuro, probar los enlaces publicados, ejecutar `npm run format`, `npm run lint` y `npm run build`.
+
+Estado: completada.
 
 ## Fase 6: Calidad
 

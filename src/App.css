@@ -159,83 +159,55 @@
   transform: translateY(-2px);
 }
 
-.hero-section::before {
-  position: absolute;
-  inset: clamp(2rem, 6vw, 4rem) 50% auto auto;
-  z-index: 0;
-  width: min(100vw, 78rem);
-  height: min(76%, 34rem);
-  pointer-events: none;
-  content: '';
-  background:
-    radial-gradient(circle at 68% 38%, rgba(122, 167, 217, 0.2), transparent 18rem),
-    radial-gradient(circle at 38% 58%, rgba(159, 216, 203, 0.14), transparent 15rem),
-    linear-gradient(
-      105deg,
-      transparent 0 18%,
-      rgba(122, 167, 217, 0.1) 18% 18.35%,
-      transparent 18.35% 35%,
-      rgba(159, 216, 203, 0.12) 35% 35.35%,
-      transparent 35.35% 100%
-    ),
-    linear-gradient(
-      90deg,
-      rgba(122, 167, 217, 0.08) 0 5.5rem,
-      transparent 5.5rem 6.2rem,
-      rgba(159, 216, 203, 0.11) 6.2rem 16rem,
-      transparent 16rem 17rem,
-      rgba(201, 184, 242, 0.09) 17rem 25rem,
-      transparent 25rem 100%
-    ),
-    linear-gradient(180deg, rgba(16, 26, 41, 0.4), rgba(16, 26, 41, 0.1));
-  mask-image: radial-gradient(ellipse at center, #000 0%, #000 42%, transparent 76%);
-  border: 1px solid rgba(122, 167, 217, 0.12);
-  border-radius: 2rem;
-  opacity: 0.82;
-  transform: translateX(50%);
-}
-
-.hero-section::after {
-  position: absolute;
-  top: clamp(6rem, 12vw, 9rem);
-  left: 50%;
-  z-index: 0;
-  width: min(72vw, 48rem);
-  height: min(42%, 17rem);
-  pointer-events: none;
-  content: 'const portfolio = {\A  role: "software developer",\A  stack: ["JavaScript", "React", "APIs"],\A  status: "open to work"\A};';
-  padding: var(--spacing-lg);
-  color: color-mix(in srgb, var(--color-accent) 68%, transparent);
-  font-family: var(--font-mono);
-  font-size: clamp(0.72rem, 1.2vw, 0.92rem);
-  line-height: 1.9;
-  white-space: pre;
-  background:
-    linear-gradient(90deg, rgba(122, 167, 217, 0.12), transparent 0.28rem) 0 0 / 0.28rem
-      100% no-repeat,
-    linear-gradient(180deg, rgba(16, 26, 41, 0.68), rgba(16, 26, 41, 0.24));
-  border: 1px solid rgba(122, 167, 217, 0.12);
-  border-radius: 2rem;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    #000 18%,
-    #000 78%,
-    transparent 100%
-  );
-  opacity: 0.42;
-  transform: translateX(-50%) rotate(-1deg);
-}
-
 .hero-section > * {
   position: relative;
   z-index: 1;
 }
 
 .hero-content {
+  position: relative;
   display: grid;
   gap: var(--spacing-lg);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 88% 8%, rgba(122, 167, 217, 0.24), transparent 18rem),
+    radial-gradient(circle at 8% 88%, rgba(159, 216, 203, 0.16), transparent 16rem),
+    linear-gradient(
+      150deg,
+      rgba(122, 167, 217, 0.12) 0 22%,
+      transparent 22% 55%,
+      rgba(201, 184, 242, 0.08) 55% 100%
+    ),
+    linear-gradient(180deg, rgba(16, 26, 41, 0.42), rgba(16, 26, 41, 0.1));
+  border: 1px solid rgba(122, 167, 217, 0.16);
+  border-radius: 2rem;
+}
+
+.hero-content::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  pointer-events: none;
+  content: 'const portfolio = {\A  role: "software developer",\A  stack: ["JavaScript", "React", "APIs"],\A  status: "open to work"\A};';
+  color: color-mix(in srgb, var(--color-accent) 52%, transparent);
+  font-family: var(--font-mono);
+  font-size: clamp(0.58rem, 0.9vw, 0.78rem);
+  line-height: 1.8;
+  text-align: right;
+  white-space: pre;
+  background:
+    linear-gradient(90deg, rgba(122, 167, 217, 0.14), transparent 0.28rem) 0 0 / 0.28rem
+      100% no-repeat,
+    linear-gradient(180deg, rgba(16, 26, 41, 0.44), rgba(16, 26, 41, 0.1));
+  border-radius: inherit;
+  opacity: 0.55;
+}
+
+.hero-content > * {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-kicker {
@@ -383,7 +355,7 @@
   width: min(100%, 15rem);
   height: 15rem;
   object-fit: cover;
-  object-position: center;
+  object-position: center top;
   border: 4px solid color-mix(in srgb, var(--color-accent) 46%, var(--color-border));
   border-radius: var(--border-radius-large);
   box-shadow: var(--shadow-medium);
@@ -750,6 +722,17 @@
 .project-actions a {
   width: 100%;
   justify-content: space-between;
+}
+
+.project-actions .project-api-button {
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-accent) 30%, transparent);
+  border-color: color-mix(in srgb, var(--color-accent) 55%, var(--color-border));
+}
+
+.project-actions .project-api-button:hover {
+  background: color-mix(in srgb, var(--color-accent) 42%, transparent);
+  border-color: var(--color-accent-strong);
 }
 
 .timeline-column,

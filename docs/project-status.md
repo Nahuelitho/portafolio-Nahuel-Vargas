@@ -107,6 +107,8 @@ Datos sensibles o no recomendados para publicar por defecto:
 - Florearte: `https://florearte-primera-version.vercel.app/`.
 - Comarcas San Luis: `https://comarcas-san-luis.vercel.app/login`.
 - Fotaza2 Web 2026: `https://fotaza2-web2-2026.vercel.app/`.
+- Multitenant Vargas (Ionic): `https://apkionic2026vargas-web.onrender.com/#/login`, con API en `https://apkionic2026vargas.onrender.com/`.
+- Tu Tienda Cerca: `https://multitiendasc-vargas.onrender.com/`.
 
 Datos no publicados por proyecto:
 
@@ -115,21 +117,26 @@ Datos no publicados por proyecto:
 
 Imagenes disponibles:
 
-- Perfil: `/images/profile/fotoPerfilNahu.webp`.
+- Perfil: `/images/profile/FotoCarnetNahuel.jpg`.
 - Florearte: `/images/projects/florearte.png`.
 - Comarcas San Luis: `/images/projects/comarcas.png`.
 - Fotaza2 Web 2026: `/images/projects/fotaza.png`.
+- Multitenant Vargas: `/images/projects/AppIonic.png`.
+- Tu Tienda Cerca: `/images/projects/TuTiendaCerca.Net.png`.
 
 Decision actual sobre repositorios:
 
 - No mostrar enlaces ni placeholders de GitHub en las cards de proyectos.
 - Mantener GitHub solo como link profesional general en el sitio.
+- Los datos `repositoryUrl` de los proyectos nuevos se conservan en `projects.js` aunque la card no los muestre.
 
 Datos de despliegue confirmados por Nahuel:
 
 - Florearte: uso de Render y MongoDB Atlas por base no relacional, con variables de entorno configuradas.
 - Fotaza2: uso de Vercel y configuracion de variables de entorno.
 - Comarcas San Luis: pendiente completar proceso de despliegue si se quiere mostrar detalle tecnico.
+- Multitenant Vargas: frontend Ionic y API .NET en Render. La API puede tardar en iniciar, por eso la card ofrece `Activar API` antes de abrir el login.
+- Tu Tienda Cerca: ASP.NET Core MVC y API en el mismo servicio de Render.
 
 ## Estructura Definitiva Propuesta
 
@@ -356,6 +363,19 @@ Estructura creada parcialmente:
 - Se actualizaron los textos alternativos y epigrafes de la galeria para indicar pagina 1 de 2 y pagina 2 de 2.
 - Se reescribio el bloque de demo Android como `App Android con API en .NET`, con un aviso publico de video proximo y sin rutas internas ni instrucciones tecnicas.
 - Se ejecuto `npm run format`, `npm run lint` y `npm run build` correctamente despues de actualizar notas y demo Android.
+- Nahuel aporto el CV `CV Vargas Nahuel -2026.pdf`, la foto `FotoCarnetNahuel.jpg` y las miniaturas de dos proyectos nuevos.
+- Se reemplazo el contenido de `public/cv/nahuel-vargas-cv.pdf` por el CV 2026 y se elimino el archivo duplicado anterior.
+- Se reemplazo la foto de perfil por `FotoCarnetNahuel.jpg`, se elimino `fotoPerfilNahu.webp` y se ajusto el recorte para priorizar el rostro.
+- Se agregaron las cards de Multitenant Vargas (Ionic) y Tu Tienda Cerca con miniatura, descripcion, tecnologias y enlace publicado.
+- Se agrego la accion `Activar API` solo en la card de Multitenant Vargas, con aviso de espera por el cold start de Render.
+- Se ejecutaron `npm run format`, `npm run lint` y `npm run build` para validar los cambios.
+- Nahuel detecto que en mobile el panel decorativo del hero no cubria todo el bloque de texto y quedaba cortado.
+- Se ocultaron los paneles absolutos del hero en anchos menores a desktop y el fondo se movio a `.hero-content`, que ahora crece con el texto sin cortes.
+- Se ejecutaron `npm run format`, `npm run lint` y `npm run build` para validar el ajuste.
+- Se detecto que el mismo corte del panel del hero ocurria en desktop, porque los paneles absolutos seguian teniendo altura fija.
+- Se movio el fondo decorativo del hero a `.hero-content` en todos los anchos y se eliminaron los paneles absolutos con altura fija.
+- El efecto de codigo quedo como decoracion interna del panel, por lo que el fondo ahora crece con el texto y los botones.
+- Se ejecutaron `npm run format`, `npm run lint` y `npm run build` para validar el ajuste final.
 
 ## Proximo Paso
 

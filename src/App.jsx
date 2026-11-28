@@ -7,6 +7,7 @@ import {
   GraduationCap,
   Mail,
   Moon,
+  Power,
   Sparkles,
   Smartphone,
   Sun,
@@ -180,7 +181,7 @@ function App() {
           <aside className="hero-card" aria-label="Resumen profesional">
             <img
               className="profile-photo"
-              src="/images/profile/fotoPerfilNahu.webp"
+              src="/images/profile/FotoCarnetNahuel.jpg"
               alt="Nahuel Dario Vargas"
               width="240"
               height="240"
@@ -241,6 +242,16 @@ function App() {
                       <p className="project-deploy-note">{project.deployNote}</p>
                     ) : null}
                     <div className="project-actions">
+                      {project.apiUrl ? (
+                        <a
+                          className="project-api-button"
+                          href={project.apiUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Activar API <Power size={16} aria-hidden="true" />
+                        </a>
+                      ) : null}
                       {project.liveUrl ? (
                         <a href={project.liveUrl} target="_blank" rel="noreferrer">
                           Ver proyecto <ArrowUpRight size={17} />

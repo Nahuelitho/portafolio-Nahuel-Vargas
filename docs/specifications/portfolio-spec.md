@@ -142,19 +142,24 @@ Proyectos conocidos para maqueta inicial:
 - Florearte primera version: `https://florearte-primera-version.vercel.app/`. Catalogo web de ceramicas publicado con frontend en Vercel, servicio en Render y base de datos en MongoDB Atlas.
 - Comarcas San Luis: `https://comarcas-san-luis.vercel.app/login`. Juego educativo web sobre la provincia de San Luis, sus departamentos y sus parajes, con inicio de sesion, acceso de invitado, HTML, CSS, JavaScript, Bootstrap, jQuery y Toastr visibles en el sitio publicado.
 - Fotaza2 Web 2026: `https://fotaza2-web2-2026.vercel.app/`. Aplicacion web publicada en Vercel para crear y explorar publicaciones de fotos, con HTML, CSS, JavaScript y variables de entorno documentadas.
+- Multitenant Vargas (Ionic): `https://apkionic2026vargas-web.onrender.com/#/login`. Aplicacion hibrida multiempresa con Vue 3, TypeScript, Ionic, Capacitor, API ASP.NET Core 8, MySQL y Firebase Cloud Messaging. La API esta en Render y puede tardar en iniciar, por eso la card incluye una accion `Activar API` que abre `https://apkionic2026vargas.onrender.com/` y un aviso para esperar unos segundos antes de abrir el login.
+- Tu Tienda Cerca: `https://multitiendasc-vargas.onrender.com/`. Marketplace para comercios de San Luis con ASP.NET Core MVC, .NET 8, MySQL, Vue 3 por CDN, Entity Framework Core y autenticacion JWT. Sitio y API se publican en el mismo servicio de Render.
 
 Imagenes disponibles:
 
-- Perfil: `/images/profile/fotoPerfilNahu.webp`.
+- Perfil: `/images/profile/FotoCarnetNahuel.jpg`.
 - Florearte: `/images/projects/florearte.png`.
 - Comarcas San Luis: `/images/projects/comarcas.png`.
 - Fotaza2 Web 2026: `/images/projects/fotaza.png`.
+- Multitenant Vargas: `/images/projects/AppIonic.png`.
+- Tu Tienda Cerca: `/images/projects/TuTiendaCerca.Net.png`.
 
 Decision de presentacion:
 
 - Las cards de proyectos solo deben mostrar el enlace al portfolio/despliegue.
 - No mostrar enlace, boton ni texto de GitHub dentro de cada card de proyecto.
 - Si alguien quiere codigo, puede solicitarlo por contacto o revisar los links profesionales del sitio.
+- Si un proyecto depende de una API externa alojada en un servicio con cold start, la card puede mostrar una accion secundaria `Activar API` solo cuando exista `apiUrl` y un aviso publico sobre el tiempo de inicio.
 - Florearte debe mencionar el proceso de despliegue con Render y MongoDB Atlas, ademas de las variables de entorno necesarias.
 - Fotaza2 debe mencionar despliegue en Vercel y configuracion de variables de entorno.
 - No inventar procesos de despliegue para proyectos donde Nahuel no los haya confirmado.
@@ -203,6 +208,7 @@ Crear `src/data/projects.js` con estructura similar a:
   image: '/images/projects/nombre-del-proyecto.webp',
   gallery: [],
   liveUrl: '',
+  apiUrl: '',
   repositoryUrl: '',
   repositoryPublic: false,
 }

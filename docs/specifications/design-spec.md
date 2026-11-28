@@ -176,6 +176,7 @@ El modo oscuro debe usar variables CSS y no duplicar estilos completos.
 - Descartar la portada de LinkedIn como fondo del hero porque genera recortes o apariencia cuadrada.
 - Simular un efecto de programacion en el hero con CSS: paneles tipo editor, lineas de codigo y snippets monoespaciados, sin imagen de fondo ni grilla tipo planilla.
 - El efecto debe ser decorativo, no afectar legibilidad y no generar scroll horizontal.
+- En todos los anchos, el fondo decorativo del hero debe adaptarse al alto real del bloque de texto en lugar de usar alturas fijas. El panel se dibuja sobre `.hero-content` y se eliminan los paneles absolutos con altura fija para evitar bordes cortados.
 - La grilla del hero debe ser pareja, sin una linea vertical central marcada que distraiga del contenido.
 - Secciones, cards y elementos encuadrados deben tener hover suave con sensacion de flotacion. Los contenedores grandes pueden moverse apenas mas que pills/tags/botones internos.
 - Los hovers deben respetar `prefers-reduced-motion` evitando desplazamientos cuando el usuario reduce movimiento.
